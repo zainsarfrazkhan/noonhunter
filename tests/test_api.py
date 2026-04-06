@@ -24,7 +24,7 @@ class TestHealthEndpoints:
         data = resp.json()
         assert data["name"] == "NoonHunter API"
         assert data["status"] == "online"
-        assert data["dashboard"] == "http://localhost:8501"
+        assert data["dashboard"].endswith(":8501")
 
     def test_root_html(self, client):
         resp = client.get("/", headers={"accept": "text/html"})

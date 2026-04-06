@@ -59,16 +59,17 @@ def create_app() -> FastAPI:
 
     @app.get("/", tags=["Health"])
     def root(request: Request):
+        hostname = request.url.hostname or "localhost"
+        dashboard_url = f"{request.url.scheme}://{hostname}:8501"
         payload = {
             "name": "NoonHunter API",
             "version": "1.0.0",
             "docs": "/docs",
-            "dashboard": "http://localhost:8501",
+            "dashboard": dashboard_url,
             "status": "online",
         }
         accepts_html = "text/html" in request.headers.get("accept", "").lower()
         if accepts_html:
-            dashboard_url = f"{request.url.scheme}://{request.url.hostname}:8501"
             return HTMLResponse(
                 content=f"""
 <!DOCTYPE html>
