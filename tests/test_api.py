@@ -18,12 +18,20 @@ def client():
 
 
 class TestHealthEndpoints:
-    def test_root(self, client):
-        resp = client.get("/")
+    def test_root_json(self, client):
+        resp = client.get("/", headers={"accept": "application/json"})
         assert resp.status_code == 200
         data = resp.json()
         assert data["name"] == "NoonHunter API"
         assert data["status"] == "online"
+        assert data["dashboard"] == "http://localhost:8501"
+
+    def test_root_html(self, client):
+        resp = client.get("/", headers={"accept": "text/html"})
+        assert resp.status_code == 200
+        assert "text/html" in resp.headers["content-type"]
+        assert "Open Dashboard" in resp.text
+        assert "Open API Docs" in resp.text
 
     def test_health(self, client):
         resp = client.get("/health")
